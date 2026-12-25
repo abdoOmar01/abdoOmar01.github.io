@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Ayah from './Ayah.astro';
+import Isnad from './Isnad.astro';
+import quran from '../assets/fonts/UthmanicHafs1Ver18.ttf?url';
+import naskh from '@fontsource/amiri/files/amiri-arabic-400-normal.woff2?url';
+import { figures } from '../lib/figures';
+import { years, type Project } from '../lib/projects';
+import { otherLang, pathTo } from '../i18n/paths';
+import { ui, type Lang } from '../i18n/ui';
+
+/** A project's own page, in either language. */
+interface Props {
+  project: Project;
+  lang: Lang;
+  text: { title: string; summary: string; kind: string; today: string[] };
+  /** Whether there is a story yet. It goes in the slot. */
+  story: boolean;
+  /** Whether the page exists in the other language too. */
+  both: boolean;
+}
+const { project, lang, text, story, both } = Astro.props;
+const { data, id } = project;
+const t = ui[lang];
+const other = both ? { lang: otherLang(lang), path: pathTo(otherLang(lang), `projects/${id}/`) } : undefined;
+/** The name in the other script stands beside the title. */
+const beside = lang === 'en' ? data.titleAr : data.title;
+const links = (['live', 'download', 'code', 'android'] as const).filter((key) => data.links[key]);
+---
+
+<BaseLayout title={text.title} description={text.summary} lang={lang} other={other}>
+  {data.piece === 'ayah' && <link slot="head" rel="preload" href={quran} as="font" type="font/ttf" crossorigin />}
+  {data.piece === 'isnad' && <link slot="head" rel="preload" href={naskh} as="font" type="font/woff2" crossorigin />}
+  <header class="wrap top">
+    <a href={pathTo(lang)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>{t.back}</a>
+    {other && <a href={other.path} hreflang={other.lang} lang={other.lang} data-other-language>{t.otherLanguage}</a>}
+  </header>
+  <main class="wrap">
+    <div class="title">
+      <h1>{text.title}{beside && <span lang={lang === 'en' ? 'ar' : 'en'} dir={lang === 'en' ? 'rtl' : 'ltr'}>{beside}</span>}</h1>
+      {data.piece !== 'ayah' && <p>{text.summary}</p>}
+    </div>
+    {data.piece === 'ayah' && <Ayah lang={lang} />}
+    {data.piece === 'isnad' && <Isnad lang={lang} />}
+    <div class:list={['below', !story && 'alone']}>
+      {story && <section class="story"><h2>{t.why}</h2><slot /></section>}
+      <section class="today">
+        <h2>{t.today}</h2>
+        {text.today.length > 0 && <ul>{text.today.map((line) => <li>{line}</li>)}</ul>}
+        <p class="facts">{text.kind}{t.comma}{figures(years(project), lang)}{data.inProgress && `. ${t.inProgress}`}</p>
+        {links.length > 0 && <p class="links">
+          {links.map((key, i) => <a class:list={{ main: i === 0 }} href={data.links[key]}>{key === 'live' ? t.open.replace('{name}', text.title) : t.links[key]}</a>)}
+        </p>}
+      </section>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .top { display: flex; justify-content: space-between; gap: 1.5rem; padding-block: 1.25rem; }
+  .top a { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; text-decoration: none; }
+  .top a:hover { text-decoration: underline; }
+  .top svg { width: 1.125rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .top:lang(ar) svg { transform: scaleX(-1); }
+  .title { display: grid; justify-items: center; gap: 0.5rem; margin-bottom: 1.5rem; text-align: center; }
+  h1 { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 1rem; font-size: clamp(2.125rem, 3.6vw, 3.25rem); font-weight: 600; letter-spacing: -0.02em; }
+  h1 span { font-size: 0.75em; font-weight: 400; letter-spacing: 0; color: var(--brass-light); }
+  .title p { max-width: 36rem; color: var(--muted); text-wrap: balance; }
+
+  .below { display: grid; gap: 3rem clamp(3rem, 7vw, 7rem); max-width: 64rem; margin: clamp(2.5rem, 5vw, 3.5rem) auto clamp(4rem, 8vw, 6rem); padding-top: clamp(2.5rem, 5vw, 3.5rem); border-top: 1px solid var(--rule); }
+  .story h2 { margin-bottom: 1.25rem; font-size: 1.75rem; }
+  .story :global(p) { max-width: 34rem; font-size: clamp(1.1875rem, 1.1rem + 0.5vw, 1.375rem); line-height: 1.75; }
+  .story :global(p + p) { margin-top: 1.25rem; }
+  .today { font-size: 1rem; }
+  .today h2 { margin-bottom: 0.75rem; font-size: 1.1875rem; line-height: 1.75; }
+  .today ul { margin: 0 0 1rem; padding: 0; list-style: none; border-bottom: 1px solid var(--rule); }
+  .today li { padding-block: 0.7rem; border-top: 1px solid var(--rule); color: #d6d4c8; line-height: 1.55; }
+  .facts { color: var(--muted); font-size: 0.9375rem; }
+  .links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1.75rem; margin-top: 0.5rem; }
+  .links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .links .main { font: 500 1.1875rem/1.4 var(--font-head); color: var(--signal); }
+  .links .main:hover { color: #fff; }
+  @media (min-width: 56rem) { .below:not(.alone) { grid-template-columns: 5fr 3fr; } }
+  .alone .today { width: 100%; max-width: 46rem; margin-inline: auto; }
+
+  /* Arabic letters are joined and carry marks above and below. */
+  :lang(ar) h1 { letter-spacing: 0; }
+  :lang(ar) .story :global(p) { line-height: 2; }
+  :lang(ar) .today li { line-height: 1.8; }
+</style>

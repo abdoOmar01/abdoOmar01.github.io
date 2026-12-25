@@ -1,0 +1,19 @@
+---
+import { getEntry, render, type CollectionEntry } from 'astro:content';
+import ProjectPage from '../../components/ProjectPage.astro';
+import { getProjects, hasPage, type Project } from '../../lib/projects';
+
+/** A project gets an Arabic page once src/content/projects-ar has a file for it, with a story or something to build the page around. */
+export async function getStaticPaths() {
+  const pages = await Promise.all((await getProjects()).map(async (project) => {
+    const text = await getEntry('projectsAr', project.id);
+    return text && hasPage(project, text.body) ? [{ params: { id: project.id }, props: { project, text } }] : [];
+  }));
+  return pages.flat();
+}
+interface Props { project: Project; text: CollectionEntry<'projectsAr'> }
+const { project, text } = Astro.props;
+const { Content } = await render(text);
+---
+
+<ProjectPage project={project} lang="ar" text={text.data} story={!!text.body?.trim()} both><Content /></ProjectPage>

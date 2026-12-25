@@ -1,0 +1,21 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--night); }
+body {
+  background: radial-gradient(70rem 48rem at var(--lit-at, 68%) 24rem, var(--lit), var(--night)) no-repeat;
+  margin: 0;
+  color: var(--text);
+  font: 300 1.0625rem/1.65 var(--font-body);
+  overflow-x: clip;
+}
+[dir='rtl'] { --lit-at: 32%; }
+h1, h2, h3 { font-family: var(--font-head); font-weight: 500; line-height: 1.2; margin: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+a { color: var(--brass-light); text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+a:hover { color: var(--text); }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+[hidden] { display: none !important; }
+/* Controls keep their place while the page loads, and are left out where scripts are off. */
+@media (scripting: none) { [data-needs-js] { display: none !important; } }
+.wrap { max-width: var(--page); margin-inline: auto; padding-inline: var(--gutter); }
+.skip { position: absolute; inset-inline-start: 1rem; top: -5rem; z-index: 2; padding: 0.6rem 1rem; background: var(--raised); }
+.skip:focus { top: 1rem; }

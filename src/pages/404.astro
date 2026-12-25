@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { DEFAULT_LANG, otherLang, pathTo } from '../i18n/paths';
+import { ui } from '../i18n/ui';
+
+/** GitHub Pages shows this one page for every address that leads nowhere, so it speaks both languages. */
+const langs = [DEFAULT_LANG, otherLang(DEFAULT_LANG)];
+---
+
+<BaseLayout title={ui[DEFAULT_LANG].lost.title}>
+  <meta slot="head" name="robots" content="noindex" />
+  <main class="wrap">
+    {langs.map((lang, i) => {
+      const Heading = i === 0 ? 'h1' : 'h2';
+      return (
+        <section lang={lang} dir={ui[lang].dir}>
+          <Heading>{ui[lang].lost.title}</Heading>
+          <p>{ui[lang].lost.text}</p>
+          <p><a href={pathTo(lang)}>{ui[lang].back}</a></p>
+        </section>
+      );
+    })}
+  </main>
+</BaseLayout>
+
+<style>
+  main { display: grid; align-content: center; justify-items: center; gap: 3rem; min-height: 100vh; min-height: 100svh; padding-block: 3rem; text-align: center; }
+  h1, h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 600; }
+  section + section { padding-top: 3rem; border-top: 1px solid var(--rule); width: min(100%, 28rem); }
+  p { margin-top: 0.6rem; color: var(--muted); }
+  a { display: inline-block; padding-block: 0.5rem; }
+</style>

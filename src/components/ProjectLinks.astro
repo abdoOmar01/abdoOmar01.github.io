@@ -1,0 +1,23 @@
+---
+import type { Project, ProjectWords } from '../lib/projects';
+import { ui, type Lang } from '../i18n/ui';
+interface Props { project: Project; words: ProjectWords; lang: Lang }
+const { project, words, lang } = Astro.props;
+const t = ui[lang];
+const order = ['live', 'download', 'code', 'android'] as const;
+const links = [
+  ...(words.page ? [{ label: words.story || !project.data.piece ? t.why : t.pieces[project.data.piece], href: words.page }] : []),
+  ...order.flatMap((key) => (project.data.links[key] ? [{ label: t.links[key], href: project.data.links[key]! }] : [])),
+];
+---
+
+{links.length > 0 && (
+  <span class="links">
+    {links.map((l) => <a href={l.href} aria-label={`${l.label}: ${words.title}`}>{l.label}</a>)}
+  </span>
+)}
+
+<style>
+  .links { display: inline-flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+  a { padding-block: 0.35rem; }
+</style>

@@ -1,0 +1,45 @@
+---
+import '@fontsource-variable/alexandria/wght.css';
+import '@fontsource-variable/readex-pro/wght.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import bodyEn from '@fontsource-variable/readex-pro/files/readex-pro-latin-wght-normal.woff2?url';
+import bodyAr from '@fontsource-variable/readex-pro/files/readex-pro-arabic-wght-normal.woff2?url';
+import headEn from '@fontsource-variable/alexandria/files/alexandria-latin-wght-normal.woff2?url';
+import headAr from '@fontsource-variable/alexandria/files/alexandria-arabic-wght-normal.woff2?url';
+import { DEFAULT_LANG } from '../i18n/paths';
+import { ui, type Lang } from '../i18n/ui';
+import { SITE } from '../site';
+
+interface Props { title?: string; description?: string; lang?: Lang; other?: { lang: Lang; path: string } }
+const { title, other, lang = DEFAULT_LANG, description = ui[lang].description } = Astro.props;
+const t = ui[lang];
+/** Asked for early, so that lines do not change length once the letters arrive. */
+const fonts = lang === 'ar' ? [bodyAr, headAr] : [bodyEn, headEn];
+const fullTitle = title ? `${title} · ${SITE.name[lang]}` : SITE.name[lang];
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang={lang} dir={t.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b111f" />
+    {fonts.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {Astro.site && other && <link rel="alternate" hreflang={lang} href={canonical} />}
+    {Astro.site && other && <link rel="alternate" hreflang={other.lang} href={new URL(other.path, Astro.site)} />}
+    {Astro.site && other && <link rel="alternate" hreflang="x-default" href={lang === DEFAULT_LANG ? canonical : new URL(other.path, Astro.site)} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

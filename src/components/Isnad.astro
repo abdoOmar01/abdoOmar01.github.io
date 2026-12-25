@@ -1,0 +1,163 @@
+---
+import '@fontsource/amiri/arabic-400.css';
+import '@fontsource/amiri/latin-400.css';
+import { book, compared, elders, lines, people, prophet, routes, students, teachers, type Spot } from '../lib/isnad';
+import { figures } from '../lib/figures';
+import { ui, type Lang } from '../i18n/ui';
+
+/** One hadith and its seven routes in Sahih al-Bukhari, drawn as lines of light. */
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang].isnad;
+const place = ({ along, across, level }: Spot) => `--wide:${along.wide}%;--tall:${along.tall}%;--across:${across.toFixed(2)}%;--level:${level}`;
+const number = (i: number) => figures(routes[i].n, lang);
+/** "Malik ibn Anas: two narrations pass through him, 54 and 5070." */
+const passing = (id: keyof typeof people, through: number[]) =>
+  (through.length === 1 ? t.one : through.length === 2 ? t.two : t.all)
+    .replace('{name}', people[id][lang]).replace('{list}', [...through].sort((a, b) => routes[a].n - routes[b].n).map(number).join(t.and));
+const narrators = [...elders, ...students];
+---
+
+<div class="isnad" data-isnad>
+  <div class="texts">
+    <div class="stack">
+      {routes.map((r, i) => (
+        <div class="text" id={`text-${r.n}`} data-panel={i}>
+          <p class="caption">{people[r.teacher][lang]}{ui[lang].comma}{number(i)}</p>
+          <p class="said">{t.said}</p>
+          <blockquote lang="ar" dir="rtl" cite={r.url}>
+            {compared(r.text, routes[0].text).map(({ word, lit }, k) => <Fragment>{k > 0 && ' '}{lit ? <mark>{word}</mark> : word}</Fragment>)}
+          </blockquote>
+          {lang === 'en' && <blockquote class="translation">{compared(r.translation, routes[0].translation).map(({ word, lit }, k) => <Fragment>{k > 0 && ' '}{lit ? <mark>{word}</mark> : word}</Fragment>)}</blockquote>}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="tree">
+    {(['wide', 'tall'] as const).map((shape) => (
+      <svg class={shape} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        {lines(shape).map((l) => <g data-routes={l.routes.join(' ')} style={`--level:${l.level}`}><path d={l.d} class="halo" /><path d={l.d} /></g>)}
+      </svg>
+    ))}
+    <p class="spot end" style={place(prophet)}><i></i><span>{t.prophet}</span></p>
+    <div role="group" aria-label={t.narrators}>
+      {narrators.map((n) => (
+        <button type="button" class:list={['spot', n.level === 5 ? 'student' : 'elder']} style={place(n)} aria-pressed="false" data-routes={n.routes.join(' ')} value={n.id}><i></i><span>{people[n.id][lang]}</span></button>
+      ))}
+    </div>
+    <div role="tablist" aria-label={t.routes}>
+      {teachers.map((n, i) => (
+        <button type="button" role="tab" class="spot teacher" id={`route-${routes[i].n}`} style={place(n)} aria-controls={`text-${routes[i].n} note-${routes[i].n}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-routes={i} value={routes[i].n}><i></i><b>{number(i)}</b><span>{people[n.id][lang]}</span></button>
+      ))}
+    </div>
+    <p class="spot end last" style={place(book)}><i></i><span>{t.book}</span></p>
+  </div>
+
+  <div class="told stack" aria-live="polite" data-needs-js>
+    <p data-told="">{t.hint}</p>
+    {narrators.map((n) => <p data-told={n.id}>{passing(n.id, n.routes)}</p>)}
+  </div>
+
+  <div class="stack notes">
+    {routes.map((r, i) => (
+      <div role="tabpanel" id={`note-${r.n}`} aria-labelledby={`route-${r.n}`} data-panel={i}>
+        <p>{r.note[lang]}</p>
+        <p class="credit"><a href={r.url}>{t.source.replace('{place}', r.place[lang]).replace('{n}', number(i)).replace('{volume}', figures(r.volume, lang)).replace('{page}', figures(r.page, lang))}</a></p>
+      </div>
+    ))}
+  </div>
+  <p class="credit key">{t.credit}</p>
+</div>
+
+<script>
+  import { setupIsnad } from '../scripts/isnad';
+  document.querySelectorAll<HTMLElement>('[data-isnad]').forEach(setupIsnad);
+</script>
+
+<style>
+  .isnad { display: flex; flex-direction: column; max-width: 78rem; margin-inline: auto; }
+  .said { color: var(--muted); text-align: center; }
+  blockquote { margin: 0; }
+  .text > [lang='ar'] { font: 400 clamp(1.5rem, 1.1rem + 1.35vw, 2.125rem)/2 'Amiri', serif; text-align: center; text-wrap: balance; }
+  .texts { max-width: 60rem; margin-inline: auto; }
+  .live .text > [lang='ar'] { margin-top: 0.35rem; }
+  .translation { max-width: 48rem; margin: 0.5rem auto 0; color: #d6d4c8; text-align: center; text-wrap: balance; }
+  mark { background: none; color: var(--signal); }
+  .caption { color: var(--brass-light); text-align: center; }
+  .live .caption { display: none; }
+
+  /* Everything that takes turns shares one place, as tall as the tallest, so that nothing below moves. */
+  .live .stack { display: grid; }
+  .live .stack > * { grid-area: 1 / 1; visibility: hidden; opacity: 0; }
+  .live .stack > :global(.open) { visibility: visible; opacity: 1; transition: opacity 0.35s; }
+  .live .text { align-self: center; }
+  .isnad:not(.live) .stack > * + * { margin-top: 1.75rem; }
+
+  .tree { position: relative; height: 29rem; margin-block: 1.5rem 0.75rem; user-select: none; -webkit-user-select: none; }
+  .tree svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .tree:lang(ar) svg { transform: scaleX(-1); }
+  .tall { display: none; }
+  path { fill: none; stroke: #74cdbb; stroke-width: 1.5; stroke-opacity: 0.4; vector-effect: non-scaling-stroke; transition: stroke 0.3s, stroke-opacity 0.3s; }
+  .halo { stroke: var(--signal); stroke-width: 10; stroke-opacity: 0; }
+  /* The light runs from the first narrator to the book. */
+  .tree :global(.lit) path { stroke: #d8fff7; stroke-width: 2.5; stroke-opacity: 1; transition-delay: calc(var(--level) * 55ms); }
+  .tree :global(.lit) .halo { stroke: var(--signal); stroke-width: 10; stroke-opacity: 0.17; }
+
+  .spot {
+    position: absolute; inset-inline-start: var(--wide); top: var(--across); width: 8.5rem; height: 2.75rem; margin: -1.375rem 0; margin-inline-start: -4.25rem; padding: 0; border: 0;
+    background: none; color: #a8c9c1; font: inherit; font-size: 0.9375rem; line-height: 1.3;
+  }
+  button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .spot i { position: absolute; left: 50%; top: 50%; width: 0.625rem; height: 0.625rem; margin: -0.3125rem; border-radius: 50%; background: #5d9f92; box-shadow: 0 0 0 3px var(--night); transition: background 0.3s, box-shadow 0.3s; }
+  .spot span { position: absolute; inset-inline: 0; bottom: calc(50% + 0.75rem); text-align: center; text-wrap: balance; transition: color 0.3s; }
+  .spot.end { color: var(--text); }
+  .end span { font: 500 1.0625rem/1.35 var(--font-head); }
+  .end i, .spot:global(.lit) i { background: #eafffa; box-shadow: 0 0 0 3px var(--night), 0 0 1rem 4px #5fe0cb80; }
+  .spot:global(.lit) { color: var(--text); }
+  .spot:hover span, .spot[aria-pressed='true'] span, .teacher[aria-selected='true'] span { color: var(--signal); }
+  .spot[aria-pressed='true'] i, .teacher[aria-selected='true'] i { border-radius: 0; rotate: 45deg; background: var(--signal); }
+  .elder { width: 10.4%; margin-inline-start: -5.2%; }
+  :is(.student, .teacher) { width: calc(1.375rem + 12%); margin-inline-start: -1.375rem; text-align: start; }
+  .student { width: calc(1.375rem + 10%); }
+  :is(.student, .teacher) i { left: auto; inset-inline-start: 1.375rem; }
+  :is(.student, .teacher) span { inset-inline: 2.125rem 0; bottom: calc(50% + 0.25rem); text-align: start; }
+  /* The last name stands beyond the place where all lines meet. */
+  .end.last { width: 8rem; margin-inline-start: -1.375rem; }
+  .last i { left: auto; inset-inline-start: 1.375rem; }
+  .last span { inset-inline: 2.25rem 0; bottom: auto; top: 50%; translate: 0 -50%; text-align: start; }
+  .teacher b { position: absolute; inset-inline-start: 2.125rem; top: calc(50% + 0.15rem); font-weight: 300; font-size: 0.875rem; color: var(--muted); }
+
+  .told { min-height: 1.65em; color: var(--muted); font-size: 0.9375rem; text-align: center; }
+  .isnad:not(.live) .told { display: none; }
+  .notes { margin-top: 1.25rem; text-align: center; }
+  .credit { color: var(--muted); font-size: 0.875rem; }
+  .key { margin-top: 0.75rem; text-align: center; }
+  :lang(ar) .notes { line-height: 1.85; }
+
+  @media (max-width: 70rem) {
+    /* The words stay close to the names that change them. */
+    .texts { order: 1; margin-top: 1.25rem; }
+    .key { order: 2; }
+    .notes { order: 3; }
+    .tree { height: 36rem; width: calc(100% + 1.5rem); max-width: 40rem; align-self: center; margin-top: 0; }
+    .wide { display: none; }
+    .tall { display: block; }
+    .spot { inset-inline-start: var(--across); top: var(--tall); }
+    .elder, .end, .end.last { width: calc(50% + 1.375rem); margin-inline-start: -1.375rem; }
+    .elder i, .end i { left: auto; inset-inline-start: 1.375rem; }
+    .elder span, .end span { inset-inline: 2.5rem 0; bottom: auto; top: 50%; translate: 0 -50%; text-align: start; }
+    .student { width: 2.75rem; }
+    .teacher { width: calc(100% / 7); margin-inline-start: calc(-100% / 14); }
+    .teacher i { inset-inline-start: 50%; margin-block: -0.3125rem; margin-inline: -0.3125rem; }
+    .teacher b { inset-inline: 0; top: calc(50% + 0.6rem); width: max-content; margin-inline: auto; padding-inline: 0.15rem; background: #0e1312; font-size: 0.8125rem; }
+    /* Only the lit route has names. A name near the edge leans inwards. */
+    :is(.student, .teacher) span { inset-inline: auto; inset-inline-start: 50%; bottom: auto; top: calc(50% + 0.55rem); padding: 0 0.4rem; border-radius: 3px; background: #0c1010e0; white-space: nowrap; translate: calc(var(--across) * -1); }
+    :is(.student, .teacher):lang(ar) span { translate: var(--across); }
+    .teacher span { top: calc(50% + 1.75rem); }
+    /* Out of sight only: screen readers still need them. */
+    :is(.student, .teacher) span { pointer-events: none; }
+    :is(.student, .teacher):not(:global(.now), :focus-visible) span { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .isnad * { transition: none !important; } }
+</style>

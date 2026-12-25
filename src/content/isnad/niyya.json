@@ -1,0 +1,202 @@
+{
+  "trunk": [
+    "umar",
+    "alqama",
+    "taymi",
+    "yahya"
+  ],
+  "people": {
+    "umar": {
+      "ar": "عمر بن الخطاب",
+      "en": "Umar ibn al-Khattab"
+    },
+    "alqama": {
+      "ar": "علقمة بن وقاص",
+      "en": "Alqama ibn Waqqas"
+    },
+    "taymi": {
+      "ar": "محمد بن إبراهيم التيمي",
+      "en": "Muhammad ibn Ibrahim al-Taymi"
+    },
+    "yahya": {
+      "ar": "يحيى بن سعيد الأنصاري",
+      "en": "Yahya ibn Sa'id al-Ansari"
+    },
+    "ibn-uyayna": {
+      "ar": "سفيان بن عيينة",
+      "en": "Sufyan ibn Uyayna"
+    },
+    "malik": {
+      "ar": "مالك بن أنس",
+      "en": "Malik ibn Anas"
+    },
+    "thawri": {
+      "ar": "سفيان الثوري",
+      "en": "Sufyan al-Thawri"
+    },
+    "hammad": {
+      "ar": "حماد بن زيد",
+      "en": "Hammad ibn Zayd"
+    },
+    "thaqafi": {
+      "ar": "عبد الوهاب الثقفي",
+      "en": "Abd al-Wahhab al-Thaqafi"
+    },
+    "humaydi": {
+      "ar": "الحميدي",
+      "en": "Al-Humaydi"
+    },
+    "ibn-maslama": {
+      "ar": "عبد الله بن مسلمة",
+      "en": "Abdullah ibn Maslama"
+    },
+    "ibn-qazaa": {
+      "ar": "يحيى بن قزعة",
+      "en": "Yahya ibn Qaza'a"
+    },
+    "ibn-kathir": {
+      "ar": "محمد بن كثير",
+      "en": "Muhammad ibn Kathir"
+    },
+    "musaddad": {
+      "ar": "مسدد",
+      "en": "Musaddad"
+    },
+    "abu-numan": {
+      "ar": "أبو النعمان",
+      "en": "Abu al-Nu'man"
+    },
+    "qutayba": {
+      "ar": "قتيبة بن سعيد",
+      "en": "Qutayba ibn Sa'id"
+    }
+  },
+  "routes": [
+    {
+      "n": 1,
+      "student": "ibn-uyayna",
+      "teacher": "humaydi",
+      "place": {
+        "ar": "بدء الوحي",
+        "en": "The Beginning of Revelation"
+      },
+      "volume": 1,
+      "page": 6,
+      "url": "https://shamela.ws/book/1681/10",
+      "text": "«إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى، فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى دُنْيَا يُصِيبُهَا، أَوْ إِلَى امْرَأَةٍ يَنْكِحُهَا، فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ».",
+      "translation": "Actions are only by intentions, and every person has only what they intended. So whoever emigrated for some worldly gain, or for a woman to marry, their emigration is for what they emigrated for.",
+      "note": {
+        "ar": "أول حديث في الكتاب، وليس في هذه الرواية ذكر الهجرة إلى الله ورسوله.",
+        "en": "The first hadith in the book. This narration does not mention emigrating for Allah and His Messenger."
+      }
+    },
+    {
+      "n": 54,
+      "student": "malik",
+      "teacher": "ibn-maslama",
+      "place": {
+        "ar": "كتاب الإيمان",
+        "en": "the Book of Faith"
+      },
+      "volume": 1,
+      "page": 20,
+      "url": "https://shamela.ws/book/1681/104",
+      "text": "«الْأَعْمَالُ بِالنِّيَّةِ، وَلِكُلِّ امْرِئٍ مَا نَوَى، فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى اللهِ وَرَسُولِهِ، فَهِجْرَتُهُ إِلَى اللهِ وَرَسُولِهِ، وَمَنْ كَانَتْ هِجْرَتُهُ لِدُنْيَا يُصِيبُهَا أَوِ امْرَأَةٍ يَتَزَوَّجُهَا، فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ».",
+      "translation": "Actions are by intention, and every person has what they intended. So whoever emigrated for Allah and His Messenger, their emigration is for Allah and His Messenger; and whoever emigrated for some worldly gain, or a woman to marry, their emigration is for what they emigrated for.",
+      "note": {
+        "ar": "فيها الهجرة إلى الله ورسوله، وأولها «الأعمال بالنية» دون «إنما».",
+        "en": "This one does mention emigrating for Allah and His Messenger. It opens without the Arabic word for “only”."
+      }
+    },
+    {
+      "n": 5070,
+      "student": "malik",
+      "teacher": "ibn-qazaa",
+      "place": {
+        "ar": "كتاب النكاح",
+        "en": "the Book of Marriage"
+      },
+      "volume": 7,
+      "page": 3,
+      "url": "https://shamela.ws/book/1681/7555",
+      "text": "«الْعَمَلُ بِالنِّيَّةِ، وَإِنَّمَا لِامْرِئٍ مَا نَوَى، فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى اللهِ وَرَسُولِهِ، فَهِجْرَتُهُ إِلَى اللهِ وَرَسُولِهِ ﷺ، وَمَنْ كَانَتْ هِجْرَتُهُ إِلَى دُنْيَا يُصِيبُهَا أَوِ امْرَأَةٍ يَنْكِحُهَا، فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ.»",
+      "translation": "Action is by intention, and a person has only what they intended. So whoever emigrated for Allah and His Messenger, their emigration is for Allah and His Messenger; and whoever emigrated for some worldly gain, or a woman to marry, their emigration is for what they emigrated for.",
+      "note": {
+        "ar": "أولها «العمل بالنية» بالإفراد.",
+        "en": "It opens in the singular: “action”, not “actions”."
+      }
+    },
+    {
+      "n": 2529,
+      "student": "thawri",
+      "teacher": "ibn-kathir",
+      "place": {
+        "ar": "كتاب العتق",
+        "en": "the Book of Freeing Slaves"
+      },
+      "volume": 3,
+      "page": 145,
+      "url": "https://shamela.ws/book/1681/4021",
+      "text": "«الْأَعْمَالُ بِالنِّيَّةِ، وَلِامْرِئٍ مَا نَوَى، فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى اللهِ وَرَسُولِهِ فَهِجْرَتُهُ إِلَى اللهِ وَرَسُولِهِ، وَمَنْ كَانَتْ هِجْرَتُهُ لِدُنْيَا يُصِيبُهَا، أَوِ امْرَأَةٍ يَتَزَوَّجُهَا، فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ.»",
+      "translation": "Actions are by intention, and a person has what they intended. So whoever emigrated for Allah and His Messenger, their emigration is for Allah and His Messenger; and whoever emigrated for some worldly gain, or a woman to marry, their emigration is for what they emigrated for.",
+      "note": {
+        "ar": "فيها «ولامرئ ما نوى» دون «إنما».",
+        "en": "The Arabic word for “only” is in neither of the first two sentences."
+      }
+    },
+    {
+      "n": 3898,
+      "student": "hammad",
+      "teacher": "musaddad",
+      "place": {
+        "ar": "كتاب مناقب الأنصار",
+        "en": "the Book of the Merits of the Ansar"
+      },
+      "volume": 5,
+      "page": 56,
+      "url": "https://shamela.ws/book/1681/5892",
+      "text": "«الْأَعْمَالُ بِالنِّيَّةِ، فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى دُنْيَا يُصِيبُهَا، أَوِ امْرَأَةٍ يَتَزَوَّجُهَا، فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ، وَمَنْ كَانَتْ هِجْرَتُهُ إِلَى اللهِ وَرَسُولِهِ فَهِجْرَتُهُ إِلَى اللهِ وَرَسُولِهِ ﷺ».",
+      "translation": "Actions are by intention. So whoever emigrated for some worldly gain, or a woman to marry, their emigration is for what they emigrated for; and whoever emigrated for Allah and His Messenger, their emigration is for Allah and His Messenger.",
+      "note": {
+        "ar": "تتقدّم فيها الهجرة إلى الدنيا، وليس فيها «ما نوى».",
+        "en": "Emigrating for worldly gain comes first here, and “what they intended” is missing."
+      }
+    },
+    {
+      "n": 6953,
+      "student": "hammad",
+      "teacher": "abu-numan",
+      "place": {
+        "ar": "كتاب الحيل",
+        "en": "the Book of Legal Devices"
+      },
+      "volume": 9,
+      "page": 22,
+      "url": "https://shamela.ws/book/1681/10382",
+      "text": "«يَا أَيُّهَا النَّاسُ، إِنَّمَا الْأَعْمَالُ بِالنِّيَّةِ، وَإِنَّمَا لِامْرِئٍ مَا نَوَى، فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى اللهِ وَرَسُولِهِ، فَهِجْرَتُهُ إِلَى اللهِ وَرَسُولِهِ، وَمَنْ هَاجَرَ إِلَى دُنْيَا يُصِيبُهَا، أَوِ امْرَأَةٍ يَتَزَوَّجُهَا، فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ.»",
+      "translation": "O people, actions are only by intention, and a person has only what they intended. So whoever emigrated for Allah and His Messenger, their emigration is for Allah and His Messenger; and whoever emigrated for some worldly gain, or a woman to marry, their emigration is for what they emigrated for.",
+      "note": {
+        "ar": "أولها «يا أيها الناس»، وعمر يخطب.",
+        "en": "It opens with “O people”. In this route, Umar says it while giving a sermon."
+      }
+    },
+    {
+      "n": 6689,
+      "student": "thaqafi",
+      "teacher": "qutayba",
+      "place": {
+        "ar": "كتاب الأيمان والنذور",
+        "en": "the Book of Oaths and Vows"
+      },
+      "volume": 8,
+      "page": 140,
+      "url": "https://shamela.ws/book/1681/9984",
+      "text": "«إِنَّمَا الْأَعْمَالُ بِالنِّيَّةِ، وَإِنَّمَا لِامْرِئٍ مَا نَوَى، فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى اللهِ وَرَسُولِهِ، فَهِجْرَتُهُ إِلَى اللهِ وَرَسُولِهِ، وَمَنْ كَانَتْ هِجْرَتُهُ إِلَى دُنْيَا يُصِيبُهَا، أَوِ امْرَأَةٍ يَتَزَوَّجُهَا، فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ.»",
+      "translation": "Actions are only by intention, and a person has only what they intended. So whoever emigrated for Allah and His Messenger, their emigration is for Allah and His Messenger; and whoever emigrated for some worldly gain, or a woman to marry, their emigration is for what they emigrated for.",
+      "note": {
+        "ar": "فيها «إنما» في الجملتين، والهجرتان كلتاهما.",
+        "en": "“Only” is in both of the first two sentences, and both kinds of emigration are mentioned."
+      }
+    }
+  ]
+}

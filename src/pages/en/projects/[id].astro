@@ -1,0 +1,15 @@
+---
+import { getEntry, render } from 'astro:content';
+import ProjectPage from '../../../components/ProjectPage.astro';
+import { getProjects, hasPage, type Project } from '../../../lib/projects';
+
+export async function getStaticPaths() {
+  return (await getProjects()).filter((p) => hasPage(p, p.body)).map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+interface Props { project: Project }
+const { project } = Astro.props;
+const { Content } = await render(project);
+const arabic = await getEntry('projectsAr', project.id);
+---
+
+<ProjectPage project={project} lang="en" text={project.data} story={!!project.body?.trim()} both={!!arabic && hasPage(project, arabic.body)}><Content /></ProjectPage>

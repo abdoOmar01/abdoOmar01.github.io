@@ -1,0 +1,131 @@
+---
+import quran from '../assets/fonts/UthmanicHafs1Ver18.ttf?url';
+import ayah from '../content/ayah/39-23.json';
+import arabic from '../content/ayah/39-23.ar.json';
+import { ui, type Lang } from '../i18n/ui';
+import { figures } from '../lib/figures';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+interface Row { ar?: string; ref?: string; text: string }
+interface Source { title: string; url: string; author?: string; page?: number }
+interface Science { id: string; name: string; lead: string; lit: number[][]; rows: Row[]; source: Source }
+/** Which words are lit and where the sources are is the same in both languages. */
+const sciences = (ayah.sciences as Science[]).map((s): Science => {
+  if (lang === 'en') return s;
+  const ar = arabic.sciences[s.id as keyof typeof arabic.sciences];
+  return { ...s, ...ar, source: { ...s.source, ...ar.source } };
+});
+/** Tanzil writes the pause marks as tokens of their own. They belong to the word before them. */
+const words = ayah.text.split(' ').reduce<string[]>((all, w) => {
+  if (/^[\u06D6-\u06DC]$/.test(w)) all[all.length - 1] += ` ${w}`;
+  else all.push(w);
+  return all;
+}, []);
+/** Words of the Quran stand between ⟦ and ⟧. */
+const parts = (s: string) => s.split(/⟦(.*?)⟧/);
+---
+
+<div class="ayah" data-ayah>
+  <style is:inline set:html={`@font-face{font-family:'Uthmanic Hafs';src:url(${quran}) format('truetype');font-display:block}`}></style>
+  <blockquote class="text" lang="ar" dir="rtl" cite={ayah.app}>
+    {words.map((w, i) => <Fragment>{i > 0 && ' '}<span data-word>{w}</span></Fragment>)}{' '}<span class="number" aria-hidden="true">{figures(ayah.ayah, 'ar')}</span>
+  </blockquote>
+  {lang === 'en' && <blockquote class="translation">{ayah.translation}</blockquote>}
+  <p class="credit about">
+    {lang === 'en'
+      ? <Fragment>{`${ayah.name} ${ayah.surah}:${ayah.ayah}`}. Text from the <a href="https://tanzil.net">Tanzil Project</a>, translation by Marmaduke Pickthall.</Fragment>
+      : <Fragment>سورة {arabic.name}، الآية {figures(ayah.ayah, 'ar')}. نص الآية من <a href="https://tanzil.net">مشروع تنزيل</a>.</Fragment>}
+  </p>
+
+  <div class="curve" role="tablist" aria-label={t.sciences} data-curve data-needs-js>
+    <svg aria-hidden="true"><path class="halo" data-line /><path data-line /><path class="mark" data-mark d="M0 -6L6 0L0 6L-6 0Z" /></svg>
+    {sciences.map((s, i) => (
+      <button type="button" role="tab" id={`tab-${s.id}`} aria-controls={s.id} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-lit={s.lit.map((r) => r.join('-')).join(' ')}>{s.name}</button>
+    ))}
+  </div>
+
+  <div class="panels">
+    {sciences.map((s, i) => (
+      <section role="tabpanel" id={s.id} aria-labelledby={`tab-${s.id}`} class:list={{ open: i === 0 }}>
+        <h2>{s.name}</h2>
+        <p class="lead">{s.lead}</p>
+        <ul>
+          {s.rows.map((r) => (
+            <li>
+              {r.ar && <b class="quran" lang="ar" dir="rtl">{r.ar}</b>}
+              {r.ref && <b>{r.ref}</b>}
+              <span>{parts(r.text).map((p, k) => (k % 2 ? <i lang="ar" dir="rtl">{p}</i> : p))}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="credit">
+          {s.source.author
+            ? <Fragment>{t.source}: <a href={s.source.url}>{s.source.title}</a>{t.comma}{s.source.author}{s.source.page && `${t.comma}${t.page} ${figures(s.source.page, lang)}`}</Fragment>
+            : <a href={s.source.url}>{s.source.title}</a>}
+        </p>
+      </section>
+    ))}
+  </div>
+</div>
+
+<script>
+  import { setupAyah } from '../scripts/ayah';
+  document.querySelectorAll<HTMLElement>('[data-ayah]').forEach(setupAyah);
+</script>
+
+<style>
+  .ayah { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 64rem; margin-inline: auto; }
+  blockquote { margin: 0; }
+  .text { font: 400 clamp(1.75rem, 1.1rem + 2.6vw, 3rem)/1.9 'Uthmanic Hafs', serif; text-align: center; text-wrap: balance; color: var(--text); }
+  .text [data-word] { transition: color 0.25s, text-shadow 0.25s; }
+  .live .text :global(.lit) { color: var(--signal); text-shadow: 0 0 0.6em #5fe0cb80; }
+  .number { color: var(--brass-light); white-space: nowrap; }
+  .translation { max-width: 54rem; margin: 0.75rem auto 0; color: #d6d4c8; text-align: center; text-wrap: balance; }
+  .credit { color: var(--muted); font-size: 0.875rem; }
+  .about { margin-top: 0.5rem; text-align: center; }
+
+  .curve { position: relative; height: calc(var(--rise, 5rem) + 3.25rem); margin-inline: calc(-1 * var(--gutter)); overflow-x: clip; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+  .ayah:not(.live) .curve { visibility: hidden; }
+  .curve svg { position: absolute; left: 50%; bottom: 0.5rem; width: 1px; height: 1px; overflow: visible; }
+  .curve path { fill: none; stroke: #74cdbb; stroke-width: 2; }
+  .curve .halo { stroke: var(--signal); stroke-width: 9; opacity: 0.13; }
+  .curve .mark { fill: #eafffa; stroke: var(--night); paint-order: stroke; }
+  .curve button {
+    position: absolute; left: 50%; bottom: 0.5rem; height: 2.75rem; padding: 0 0.25rem; border: 0; border-radius: 3px;
+    background: none; color: #a8e4d8; font: inherit; font-size: 1rem; white-space: nowrap; cursor: pointer; transform-origin: 50% 100%;
+  }
+  .curve button:hover { color: #fff; }
+  .curve button[aria-selected='true'] { color: #fff; text-shadow: 0 0 0.7rem var(--signal); }
+
+  /* All explanations share one place, as tall as the tallest, so that nothing below moves. */
+  .panels { display: grid; margin-top: 1rem; }
+  .live .panels > * { grid-area: 1 / 1; visibility: hidden; opacity: 0; }
+  .live .panels > :global(.open) { visibility: visible; opacity: 1; transition: opacity 0.3s; }
+  section { max-width: 46rem; width: 100%; margin-inline: auto; }
+  .ayah:not(.live) section { margin-bottom: 2.5rem; }
+  .live section h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  section h2 { font-size: 1.25rem; color: var(--signal); }
+  .lead { text-align: center; }
+  ul { list-style: none; margin: 1rem 0; padding: 0; }
+  li { display: grid; grid-template-columns: 11rem 1fr; gap: 0 1.5rem; align-items: baseline; padding-block: 0.35rem; }
+  li > span:only-child { grid-column: 1 / -1; }
+  li b { font-weight: 400; color: var(--signal); text-align: end; }
+  li .quran { font: 400 1.5rem/1.7 'Uthmanic Hafs', serif; }
+  li i { font: 400 1.25em/1 'Uthmanic Hafs', serif; }
+  :global([lang='en']) li .quran { text-align: start; }
+  :global([lang='ar']) li > span { line-height: 1.85; }
+  :global([lang='ar']) li i { font-size: 1.375em; line-height: 1.5; }
+  section .credit { text-align: center; }
+
+  @media (max-width: 42rem) {
+    /* The explanations stay close to the words they light up. */
+    .live .translation, .live .translation + .about { order: 1; }
+    .live .translation { margin-top: 2rem; }
+    li { grid-template-columns: 1fr; padding-block: 0.4rem; }
+    li b, li .quran { justify-self: start; }
+    .lead, section .credit { text-align: start; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ayah * { transition: none !important; } }
+</style>

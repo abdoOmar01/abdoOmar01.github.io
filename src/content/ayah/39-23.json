@@ -1,0 +1,212 @@
+{
+  "surah": 39,
+  "ayah": 23,
+  "name": "Az-Zumar",
+  "text": "ٱللَّهُ نَزَّلَ أَحْسَنَ ٱلْحَدِيثِ كِتَـٰبًا مُّتَشَـٰبِهًا مَّثَانِىَ تَقْشَعِرُّ مِنْهُ جُلُودُ ٱلَّذِينَ يَخْشَوْنَ رَبَّهُمْ ثُمَّ تَلِينُ جُلُودُهُمْ وَقُلُوبُهُمْ إِلَىٰ ذِكْرِ ٱللَّهِ ۚ ذَٰلِكَ هُدَى ٱللَّهِ يَهْدِى بِهِۦ مَن يَشَآءُ ۚ وَمَن يُضْلِلِ ٱللَّهُ فَمَا لَهُۥ مِنْ هَادٍ",
+  "translation": "Allah hath (now) revealed the fairest of statements, a Scripture consistent, (wherein promises of reward are) paired (with threats of punishment), whereat doth creep the flesh of those who fear their Lord, so that their flesh and their hearts soften to Allah's reminder. Such is Allah's guidance, wherewith He guideth whom He will. And him whom Allah sendeth astray, for him there is no guide.",
+  "app": "https://quran-pearl-sigma.vercel.app/ayah/?s=39&a=23",
+  "sciences": [
+    {
+      "id": "words",
+      "name": "Rare words",
+      "lead": "Words whose meaning needs explaining. The app is named after the second one.",
+      "lit": [
+        [
+          5,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          14,
+          14
+        ]
+      ],
+      "rows": [
+        {
+          "ar": "مُّتَشَـٰبِهًا",
+          "text": "Each part resembles the rest in beauty and precision."
+        },
+        {
+          "ar": "مَّثَانِىَ",
+          "text": "Mathani: its rulings, stories and arguments are repeated."
+        },
+        {
+          "ar": "تَقْشَعِرُّ",
+          "text": "Shudder and tremble."
+        },
+        {
+          "ar": "تَلِينُ",
+          "text": "Grow calm and at ease."
+        }
+      ],
+      "source": {
+        "title": "Al-Siraj fi Bayan Gharib al-Quran",
+        "author": "Muhammad al-Khudayri",
+        "url": "https://shamela.ws/book/14531"
+      }
+    },
+    {
+      "id": "revelation",
+      "name": "When and why",
+      "lead": "Revealed in Makkah. Its surah is the 59th in order of revelation.",
+      "lit": [
+        [
+          0,
+          5
+        ]
+      ],
+      "rows": [
+        {
+          "text": "Sa'd said that the Prophet ﷺ had been reciting the Quran to them for a time when they asked him to tell them stories. The opening of Surah Yusuf was revealed, with “the best of stories”. After another while they asked him to speak to them, and this ayah was revealed, with “the best of speech”."
+        },
+        {
+          "text": "Al-Hakim judged its chain of narration sound, and al-Dhahabi agreed."
+        }
+      ],
+      "source": {
+        "title": "Al-Sahih al-Musnad min Asbab al-Nuzul",
+        "author": "Muqbil al-Wadi'i",
+        "page": 120,
+        "url": "https://shamela.ws/book/11547/115"
+      }
+    },
+    {
+      "id": "readings",
+      "name": "Ten readings",
+      "lead": "The book of the ten readings has one entry for this ayah: its last two words.",
+      "lit": [
+        [
+          32,
+          33
+        ]
+      ],
+      "rows": [
+        {
+          "ref": "Ibn Kathir",
+          "text": "Keeps the letter ya at the end when stopping here: hadi."
+        },
+        {
+          "ref": "The other nine",
+          "text": "Stop without it: had."
+        },
+        {
+          "ref": "All ten",
+          "text": "Leave it out when reading on."
+        }
+      ],
+      "source": {
+        "title": "Al-Budur al-Zahira",
+        "author": "Abd al-Fattah al-Qadi",
+        "page": 275,
+        "url": "https://shamela.ws/book/57/271"
+      }
+    },
+    {
+      "id": "similar",
+      "name": "Similar ayahs",
+      "lead": "Other places in the Quran that share its wording.",
+      "lit": [
+        [
+          20,
+          33
+        ]
+      ],
+      "rows": [
+        {
+          "ref": "6:88",
+          "text": "“Such is Allah's guidance, wherewith He guideth whom He will” stands there in the same words, and then goes on: “of His bondmen”."
+        },
+        {
+          "ref": "39:36, 40:33",
+          "text": "Both end with the same words as this ayah."
+        },
+        {
+          "ref": "39:37",
+          "text": "Says the reverse: “And he whom Allah guideth, for him there can be no misleader.”"
+        }
+      ],
+      "source": {
+        "title": "Compared word by word in Mathani",
+        "url": "https://quran-pearl-sigma.vercel.app/ayah/?s=39&a=23"
+      }
+    },
+    {
+      "id": "tajweed",
+      "name": "Tajweed and pauses",
+      "lead": "Some of the rules for reciting it, and where the reader may stop.",
+      "lit": [
+        [
+          4,
+          7
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          19,
+          19
+        ],
+        [
+          25,
+          28
+        ],
+        [
+          33,
+          33
+        ]
+      ],
+      "rows": [
+        {
+          "ar": "كِتَـٰبًا مُّتَشَـٰبِهًا مَّثَانِىَ",
+          "text": "Idgham: the n that ends a word merges into the m after it, with a hum. In ⟦مَن يَشَآءُ⟧ and ⟦وَمَن يُضْلِلِ⟧ it merges into the y."
+        },
+        {
+          "ar": "ثُمَّ",
+          "text": "Ghunnah: the doubled m is held as a hum."
+        },
+        {
+          "ar": "تَقْشَعِرُّ",
+          "text": "Qalqalah: the q has a slight echo. So does the d of ⟦هَادٍ⟧ when stopping on it."
+        },
+        {
+          "ar": "ٱللَّهِ ۚ",
+          "text": "The small mark is a pause where stopping and going on are equal. There is another after ⟦يَشَآءُ⟧."
+        }
+      ],
+      "source": {
+        "title": "Rules from Quran.com, pauses from Tanzil",
+        "url": "https://quran-pearl-sigma.vercel.app/ayah/?s=39&a=23"
+      }
+    },
+    {
+      "id": "commentary",
+      "name": "Commentary",
+      "lead": "Three commentaries stand beside each ayah in Mathani.",
+      "lit": [
+        [
+          0,
+          33
+        ]
+      ],
+      "rows": [
+        {
+          "text": "Al-Tafsir al-Muyassar, by a group of scholars"
+        },
+        {
+          "text": "Tafsir al-Sa'di"
+        },
+        {
+          "text": "Tafsir Ibn Kathir"
+        }
+      ],
+      "source": {
+        "title": "Read them in Mathani",
+        "url": "https://quran-pearl-sigma.vercel.app/ayah/?s=39&a=23"
+      }
+    }
+  ]
+}

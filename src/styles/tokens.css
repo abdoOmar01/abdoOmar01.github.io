@@ -1,0 +1,17 @@
+:root {
+  color-scheme: dark;
+  --night: #0c1010;
+  --lit: #1c211f;
+  --raised: #171c1a;
+  --hover: #232a27;
+  --rule: #34372f;
+  --edge: #8a7a57;
+  --brass-light: #e2c587;
+  --text: #f1ece0;
+  --muted: #b0b2a6;
+  --signal: #8df0dc;
+  --font-head: 'Alexandria Variable', system-ui, sans-serif;
+  --font-body: 'Readex Pro Variable', system-ui, sans-serif;
+  --page: 84rem;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+}
