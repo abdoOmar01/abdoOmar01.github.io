@@ -12,6 +12,7 @@ import { cityDial } from './cities';
 import { motes } from './motes';
 import { placeNames } from './names';
 import { partsOf } from './parts';
+import { picture } from './picture';
 import { prayersOf } from './prayers';
 import type { Words } from '../i18n/ui';
 import { SITE } from '../site';
@@ -130,6 +131,9 @@ export function setupAstrolabe(root: HTMLElement, text: Words) {
   });
   let lean = 0; // how much further back the view leans when all is apart
   const dust = motes(find<HTMLCanvasElement>('motes'), still);
+  /** Phones and tablets get one drawing instead of the browser's 3D sheets. The CSS asks the same question. */
+  const handheld = matchMedia('(pointer: coarse), (max-width: 36rem)');
+  let drawing: ReturnType<typeof picture> | undefined;
 
   let place: Place = guessPlace(Intl.DateTimeFormat().resolvedOptions().timeZone, SITE.place);
   let ahead = 0; // how far the shown time is from now, in ms
@@ -235,6 +239,7 @@ export function setupAstrolabe(root: HTMLElement, text: Words) {
       return { x: p.x * unit, y: p.y * unit };
     });
     names.place(seats, selected);
+    if (handheld.matches) drawing?.draw(cam);
   }
 
   /** The gears follow the axle, and the axle follows the star net. */
@@ -796,6 +801,7 @@ export function setupAstrolabe(root: HTMLElement, text: Words) {
     top = -room / 2 - flag.offsetHeight / unit;
     names.measure(frame);
     dust.measure(frame, unit);
+    if (handheld.matches) (drawing ??= picture(find<HTMLCanvasElement>('picture'), frame, stage, still)).measure(unit);
     arc.measure(frame, unit);
     cities.measure();
     parts.measure();
@@ -804,6 +810,7 @@ export function setupAstrolabe(root: HTMLElement, text: Words) {
     showTime();
   };
   new ResizeObserver(fit).observe(frame);
+  handheld.addEventListener('change', fit);
   document.fonts.ready.then(fit); // words change width when the site's own font arrives
   frame.classList.add('live');
 }

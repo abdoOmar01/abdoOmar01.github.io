@@ -119,6 +119,7 @@ const place3d = `--tilt:${START.tilt}deg;--turn:${START.turn}deg;--lift:${view.l
       <svg class="layer wave" viewBox="-500 -500 1000 1000" style={`--z:${LEVEL.net}`} data-wave><circle r="470" /></svg>
     </div>
 
+    <canvas class="picture" data-picture aria-hidden="true"></canvas>
     <canvas class="motes" data-motes aria-hidden="true"></canvas>
     <svg class="beam ground" viewBox="-500 -500 1000 1000" aria-hidden="true">
       <defs><linearGradient id="fan"><stop stop-color="#8df0dc" stop-opacity="0" /><stop offset=".5" stop-color="#8df0dc" stop-opacity=".13" /><stop offset="1" stop-color="#8df0dc" stop-opacity="0" /></linearGradient></defs>
@@ -252,6 +253,14 @@ const place3d = `--tilt:${START.tilt}deg;--turn:${START.turn}deg;--lift:${view.l
     transform: translateZ(calc(var(--z) * var(--u))) rotateZ(var(--a, 0deg));
   }
   .layer :global(text) { font-family: var(--font-head); text-anchor: middle; }
+
+  /* Phones and tablets don't have the memory for so many sheets, so there scripts/picture.ts draws them as one. */
+  .picture { display: none; position: absolute; pointer-events: none; }
+  @media (pointer: coarse), (max-width: 36rem) {
+    .picture[style] { display: block; }
+    @media (scripting: enabled) { .stage { display: none; } }
+    @media (scripting: none) { .frame { --fine: 1 !important; } .wall, .glow { display: none; } }
+  }
 
   .shade { background: radial-gradient(closest-side, #000c 72%, #0000); scale: 1.16; }
   .wall :global(*) { fill: #5b4420; }

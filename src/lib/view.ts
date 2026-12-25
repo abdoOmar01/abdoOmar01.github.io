@@ -63,6 +63,20 @@ export function camera({ turn, tilt }: View, space?: number, lift = FLAT) {
       const k = DISTANCE / (DISTANCE - along * sa - z * ca);
       return { x: (x * ct - y * st) * k * scale, y: ((along * ca - z * sa) * k - middle) * scale };
     },
+    /**
+     * The same for many points of one flat sheet at height `z`, turned by `a` degrees about (ox, oy).
+     * A point (x, y) of it is seen at ((xx x + xy y + x0) / w, (yx x + yy y + y0) / w - down), where w = wx x + wy y + w0.
+     */
+    sheet(z: number, a = 0, ox = 0, oy = 0) {
+      const [c, s, k] = [Math.cos(rad(turn + a)), Math.sin(rad(turn + a)), DISTANCE * scale];
+      const along = ox * st + oy * ct;
+      return {
+        xx: k * c, xy: -k * s, x0: k * (ox * ct - oy * st),
+        yx: k * ca * s, yy: k * ca * c, y0: k * (ca * along - sa * z),
+        wx: -sa * s, wy: -sa * c, w0: DISTANCE - z * ca - sa * along,
+        down: middle * scale,
+      };
+    },
     /** The other way round: the point at height `z` that is seen at a place in the frame, or null above its horizon. */
     on(px: number, py: number, z: number) {
       const down = py / scale + middle;
