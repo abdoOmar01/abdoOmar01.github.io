@@ -6,4 +6,5 @@ year: 2026
 stack: [Python, GZDoom]
 links:
   code: https://github.com/abdoOmar01/neon-doom
+more: 2
 ---

@@ -24,7 +24,9 @@ export async function getFeatured(): Promise<FeaturedProject[]> {
 
 /** The projects without a star, for the short list under the main one. */
 export const getMore = async () =>
-  (await getProjects()).filter((p) => p.data.featured === undefined).sort((a, b) => a.id.localeCompare(b.id));
+  (await getProjects())
+    .filter((p) => p.data.featured === undefined)
+    .sort((a, b) => (a.data.more ?? 1000) - (b.data.more ?? 1000) || a.id.localeCompare(b.id));
 
 /** A project has a page of its own once there is a story to tell, or something to build the page around. */
 export const hasPage = (p: Project, story?: string) => !!(story?.trim() || p.data.piece);
