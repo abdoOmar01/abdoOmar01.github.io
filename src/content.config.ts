@@ -24,6 +24,8 @@ const projects = defineCollection({
       coverAlt: z.string().optional(),
       /** Order on the front page. Leave out to list the project in the index only. */
       featured: z.number().int().min(1).optional(),
+      /** Order in the short list of projects without a star. Those left out come last, by file name. */
+      more: z.number().int().min(1).optional(),
       /** The star that opens this project on the astrolabe. Every featured project needs its own. */
       star: z.enum(STAR_NAMES).optional(),
       /** Short lines on the project's own page about what it does now. */
