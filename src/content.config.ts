@@ -28,6 +28,8 @@ const projects = defineCollection({
       more: z.number().int().min(1).optional(),
       /** The star that opens this project on the astrolabe. Every featured project needs its own. */
       star: z.enum(STAR_NAMES).optional(),
+      /** Puts the project in a list of its own on the front page, under the others. */
+      group: z.enum(['decomp']).optional(),
       /** Short lines on the project's own page about what it does now. */
       today: z.array(z.string()).default([]),
       /** What its own page is built around. A page also needs no more than this: the story can come later. */

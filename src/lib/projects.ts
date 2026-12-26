@@ -22,11 +22,16 @@ export async function getFeatured(): Promise<FeaturedProject[]> {
   return featured as FeaturedProject[];
 }
 
-/** The projects without a star, for the short list under the main one. */
+const byId = (a: Project, b: Project) => a.id.localeCompare(b.id);
+
+/** The projects without a star or a group, for the short list under the main one. */
 export const getMore = async () =>
   (await getProjects())
-    .filter((p) => p.data.featured === undefined)
-    .sort((a, b) => (a.data.more ?? 1000) - (b.data.more ?? 1000) || a.id.localeCompare(b.id));
+    .filter((p) => p.data.featured === undefined && !p.data.group)
+    .sort((a, b) => (a.data.more ?? 1000) - (b.data.more ?? 1000) || byId(a, b));
+
+/** Old games turned back into code. They have a list of their own. */
+export const getDecomps = async () => (await getProjects()).filter((p) => p.data.group === 'decomp').sort(byId);
 
 /** A project has a page of its own once there is a story to tell, or something to build the page around. */
 export const hasPage = (p: Project, story?: string) => !!(story?.trim() || p.data.piece);

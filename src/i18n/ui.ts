@@ -78,6 +78,8 @@ const en = {
   hijriMonths: ['Muharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani', 'Jumada al-Ula', 'Jumada al-Akhirah', 'Rajab', 'Shaban', 'Ramadan', 'Shawwal', 'Dhu al-Qadah', 'Dhu al-Hijjah'],
   projects: 'Projects on the astrolabe',
   more: 'More projects',
+  decomps: 'Decompilations',
+  decompsNote: 'Old NES games turned back into C code, to run on Windows. Unofficial, and you need your own copy of each game.',
   /** The page for an address that leads nowhere. */
   lost: { title: 'There is no star here', text: 'This page does not exist, or its address has changed.' },
   contact: 'Contact',
@@ -194,6 +196,8 @@ const ar: Words = {
   hijriMonths,
   projects: 'المشاريع على الأسطرلاب',
   more: 'مشاريع أخرى',
+  decomps: 'ألعاب أُعيدت إلى شيفرتها',
+  decompsNote: 'ألعاب NES قديمة أُعيدت إلى شيفرة بلغة C لتعمل على ويندوز. مشاريع غير رسمية، وتحتاج إلى نسختك الخاصة من كل لعبة.',
   lost: { title: 'لا نجم في هذا الموضع', text: 'هذه الصفحة غير موجودة، أو تغيّر عنوانها.' },
   contact: 'التواصل',
   contactText: 'الشيفرة المصدرية لمشاريعي المنشورة على GitHub:',

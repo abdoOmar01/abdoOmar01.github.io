@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Astrolabe from './Astrolabe.astro';
 import ProjectLinks from './ProjectLinks.astro';
 import { figures } from '../lib/figures';
-import { getFeatured, getMore, wordsOf, years, type Project } from '../lib/projects';
+import { getDecomps, getFeatured, getMore, wordsOf, years, type Project } from '../lib/projects';
 import { otherLang, pathTo } from '../i18n/paths';
 import { ui, type Lang } from '../i18n/ui';
 import { SITE } from '../site';
@@ -14,8 +14,13 @@ const { lang } = Astro.props;
 const inWords = <P extends Project>(list: P[]) => Promise.all(list.map(async (project) => ({ project, words: await wordsOf(project, lang), years: figures(years(project), lang) })));
 const projects = await inWords(await getFeatured());
 const more = await inWords(await getMore());
+const decomps = await inWords(await getDecomps());
 const t = ui[lang];
-const lists = [{ id: 'projects', title: t.projects, items: projects }, { id: 'more', title: t.more, items: more }].filter(({ items }) => items.length > 0);
+const lists = [
+  { id: 'projects', title: t.projects, items: projects },
+  { id: 'more', title: t.more, items: more },
+  { id: 'decomps', title: t.decomps, note: t.decompsNote, items: decomps },
+].filter(({ items }) => items.length > 0);
 const other = { lang: otherLang(lang), path: pathTo(otherLang(lang)) };
 ---
 
@@ -57,9 +62,10 @@ const other = { lang: otherLang(lang), path: pathTo(otherLang(lang)) };
       </div>
     </section>
 
-    {lists.map(({ id, title, items }) => (
+    {lists.map(({ id, title, note, items }) => (
       <section class="wrap list" id={id}>
         <h2>{title}</h2>
+        {note && <p class="note">{note}</p>}
         <ol>
           {items.map(({ project, words, years }) => (
             <li id={project.id}>
@@ -123,6 +129,7 @@ const other = { lang: otherLang(lang), path: pathTo(otherLang(lang)) };
   .list { padding-block: clamp(4rem, 9vw, 7rem) 3rem; }
   .list + .list { padding-top: 1.5rem; }
   .list > h2, footer h2 { font-size: 1.5rem; }
+  .note { margin-top: 0.6rem; max-width: 38rem; color: var(--muted); }
   ol { list-style: none; margin: 1.75rem 0 0; padding: 0; border-bottom: 1px solid var(--rule); }
   li { display: grid; gap: 0.35rem 2.5rem; padding-block: 1.4rem; border-top: 1px solid var(--rule); scroll-margin-top: 1rem; }
   li:target { border-top-color: var(--signal); }
@@ -140,5 +147,5 @@ const other = { lang: otherLang(lang), path: pathTo(otherLang(lang)) };
   /* Arabic letters are joined and carry marks above and below. */
   :lang(ar) h1 { letter-spacing: 0; }
   :lang(ar) .star-line { margin-top: 0.35rem; }
-  :lang(ar) :is(.intro p, .summary, li p) { line-height: 1.85; }
+  :lang(ar) :is(.intro p, .summary, .note, li p) { line-height: 1.85; }
 </style>
